@@ -1,0 +1,15 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.wrapper {
+    width: 700px;
+    margin: 100px auto;
+    text-align: center;
+}
+.wrapper-row {
+    margin-top: 50px;
+    display: flex;
+}
