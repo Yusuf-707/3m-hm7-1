@@ -8,8 +8,53 @@
     width: 700px;
     margin: 100px auto;
     text-align: center;
+    margin-bottom: 30px;
 }
 .wrapper-row {
     margin-top: 50px;
     display: flex;
+    flex-flow: row;
+    justify-content: space-around;
+}
+.happy {
+    color: aqua;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    position: relative;
+    left: 45%;
+    animation: happy 2s ease 1;
+    display: inline;
+}
+.birthday {
+    color: rgb(255, 0, 0);
+    font-family: 'Times New Roman', Times, serif;
+    position: relative;
+    right: -45%;
+    animation: birthday 2s ease 1;
+    display: inline;
+}
+.name {
+    text-align: center;
+    color: blue;
+    animation: name 2s ease 1;
+    display: block;
+}
+
+@keyframes happy{
+    0% {left: -100px;
+        transform: scale(0.6);
+    }
+    100% {left: 45%;
+    transform: scale(1);}
+}
+@keyframes birthday{
+    0% {right: -100%;
+        transform: scale(0.6);
+    }
+    100% {right: -45%;
+    transform: scale(1);}
+}
+@keyframes name {
+    0%{transform: scale(0.3);}
+    80%{transform: scale(1.3);}
+    100%{transform: scale(1);}
 }

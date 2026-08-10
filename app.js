@@ -1,79 +1,50 @@
-let days = document.getElementById("day")
-let hours = document.getElementById("hours")
-let minutes = document.getElementById("minut")
-let secunds = document.getElementById("secunt")
+let days = document.getElementById("day");
+let hours = document.getElementById("hours");
+let minutes = document.getElementById("minut");
+let secunds = document.getElementById("secunt");
+let happy = document.getElementById("happy")
+let birthday = document.getElementById("birthday")
+let name = document.getElementById("name")
 
-const formatNum = num => num > 9 ? num : `0${num}`
-
+const formatNum = (num) => (num > 9 ? num : `0${num}`);
 
 const getTime = () => {
-    setInterval(() => {
-        let date = new Date()
-        let start = new Date(0)
-        let muhammadyusuf = new Date(2026, 8, 14)
-        let difference = muhammadyusuf.getTime() - date.getTime()
-        days.textContent = Math.floor(difference / 1000 / 60 / 60 / 24)
-        hours.textContent = formatNum(Math.floor(difference / 1000 / 60 / 60 % 24)) 
-        minutes.textContent = Math.floor(difference / 1000 / 60 % 60)
-        secunds.textContent = Math.floor(difference / 1000 % 60)
-    }, 1000)
-}
-getTime()
+  let time = setInterval(() => {
+    let date = new Date();
+    let start = new Date(0);
+    let muhammadyusuf = new Date(2026, 7, 10);
+    let difference = muhammadyusuf.getTime() - date.getTime();
+    days.textContent = Math.floor(difference / 1000 / 60 / 60 / 24);
+    hours.textContent = formatNum(Math.floor((difference / 1000 / 60 / 60) % 24),);
+    minutes.textContent = Math.floor((difference / 1000 / 60) % 60);
+    secunds.textContent = Math.floor((difference / 1000) % 60);
+    if (difference <= 0) {
+        clearInterval(time);
+      days.textContent = "00"
+      hours.textContent = "00"
+      minutes.textContent = "00"
+      secunds.textContent = "00"
+      happy.className = "happy"
+      birthday.className = "birthday"
+      name.className = "name"
+    }else {
+        happy.style.display = "none"
+        birthday.style.display = "none"
+        name.style.display = "none"
+    }
+  }, 1000);
+};
+getTime();
 
-let timeout = setTimeout(() => {
-    console.log("hello world");
-}, 5000)
+// let timeout = setTimeout(() => {
+//     console.log("hello world");
+// }, 5000)
 
-clearTimeout(timeout)
-let interval = setInterval(() => {
-    console.log("Hello World!");
-}, 1000)
-clearInterval(interval)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// clearTimeout(timeout)
+// let interval = setInterval(() => {
+//     console.log("Hello World!");
+// }, 1000)
+// clearInterval(interval)
 
 // // Number sınıfının bazı yöntemleri ve açıklamaları
 // const value = 123.456;
